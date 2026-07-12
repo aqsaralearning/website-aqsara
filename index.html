@@ -60,10 +60,9 @@
     font-family:'Fraunces', serif; font-size:1.3rem; font-weight:600;
     display:flex; align-items:center; gap:10px;
   }
-  .brand .mark{
-    width:30px; height:30px; border:1.5px solid var(--teal);
-    border-radius:50%; display:flex; align-items:center; justify-content:center;
-    font-family:'Scheherazade New', serif; font-size:1.1rem; color:var(--teal);
+  .brand .logo-mark{
+    width:34px; height:34px; border-radius:8px; object-fit:cover;
+    border:1px solid var(--line);
   }
   .navlinks{display:flex; gap:32px; list-style:none; font-size:0.94rem; color:var(--ink-soft);}
   .navlinks a{text-decoration:none; transition:color .2s;}
@@ -98,6 +97,35 @@
   .btn-ghost{
     border:1.5px solid var(--ink); color:var(--ink); padding:13px 24px;
     border-radius:3px; text-decoration:none; font-weight:600; font-size:0.95rem;
+  }
+
+  /* ---------- HERO SLIDESHOW ---------- */
+  .hero-slideshow{
+    margin-top:48px; position:relative; height:420px; border-radius:4px;
+    overflow:hidden; border:1px solid var(--line);
+    box-shadow:0 20px 40px -20px rgba(23,65,75,0.25);
+  }
+  .hero-slideshow .slide{
+    position:absolute; inset:0; background-size:cover; background-position:center;
+    background-color:var(--ivory-deep); opacity:0; transition:opacity 1.1s ease;
+  }
+  .hero-slideshow .slide.active{opacity:1;}
+  .hero-slideshow::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(to top, rgba(14,44,51,0.55) 0%, rgba(14,44,51,0) 45%);
+    pointer-events:none;
+  }
+  .slide-dots{
+    position:absolute; bottom:20px; left:50%; transform:translateX(-50%);
+    display:flex; gap:10px; z-index:2;
+  }
+  .dot-btn{
+    width:9px; height:9px; border-radius:50%; border:1.5px solid var(--ivory);
+    background:transparent; cursor:pointer; padding:0; transition:background .2s;
+  }
+  .dot-btn.active{background:var(--ivory);}
+  @media (max-width:860px){
+    .hero-slideshow{height:280px;}
   }
 
   /* signature: mushaf verse panel with tajwid coloring */
@@ -203,6 +231,8 @@
   /* ---------- FOOTER ---------- */
   footer{border-top:1px solid var(--line); padding:36px 0; font-size:0.85rem; color:var(--ink-soft);}
   footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+  footer .foot-brand{display:flex; align-items:center; gap:10px;}
+  footer .foot-brand img{width:26px; height:26px; border-radius:6px; object-fit:cover;}
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:860px){
@@ -227,7 +257,7 @@
 
 <header>
   <nav class="wrap">
-    <div class="brand"><span class="mark">ا</span> Aqsara Learning</div>
+    <div class="brand"><img class="logo-mark" src="images/logo-nav.png" alt="Logo Aqsara Learning"> Aqsara Learning</div>
     <ul class="navlinks">
       <li><a href="#tentang">Tentang</a></li>
       <li><a href="#program">Program</a></li>
@@ -246,6 +276,17 @@
     <div class="hero-cta">
       <a href="#program" class="btn-primary">Lihat Program</a>
       <a href="#kontak" class="btn-ghost">Konsultasi Gratis</a>
+    </div>
+
+    <div class="hero-slideshow" id="heroSlideshow">
+      <div class="slide active" style="background-image:url('images/hero-1.jpg')"></div>
+      <div class="slide" style="background-image:url('images/hero-2.jpg')"></div>
+      <div class="slide" style="background-image:url('images/hero-3.jpg')"></div>
+      <div class="slide-dots">
+        <button class="dot-btn active" data-slide="0" aria-label="Slide 1"></button>
+        <button class="dot-btn" data-slide="1" aria-label="Slide 2"></button>
+        <button class="dot-btn" data-slide="2" aria-label="Slide 3"></button>
+      </div>
     </div>
 
     <div class="verse-panel">
@@ -356,18 +397,18 @@
     <div class="cta-band">
       <h2>Mulai langkah pertama Anda.</h2>
       <p>Konsultasikan kebutuhan belajar Anda secara gratis. Tim kami akan membantu menentukan program yang paling sesuai.</p>
-      <a class="btn-primary" href="https://wa.me/6281234567890" target="_blank" rel="noopener">Chat via WhatsApp</a>
+      <a class="btn-primary" href="https://wa.me/628568832165" target="_blank" rel="noopener">Chat via WhatsApp</a>
     </div>
 
     <div class="contact-grid">
       <div class="contact-info">
         <div>
           <div class="label">WhatsApp</div>
-          <div class="val">+62 812-3456-7890</div>
+          <div class="val">0856-8832-165</div>
         </div>
         <div>
           <div class="label">Email</div>
-          <div class="val">halo@aqsaralearning.id</div>
+          <div class="val">aqsaralearning@gmail.com</div>
         </div>
         <div>
           <div class="label">Instagram</div>
@@ -390,10 +431,45 @@
 
 <footer>
   <div class="wrap">
-    <div>© 2026 Aqsara Learning. Seluruh hak cipta dilindungi.</div>
+    <div class="foot-brand"><img src="images/logo-nav.png" alt="Logo Aqsara Learning"> © 2026 Aqsara Learning. Seluruh hak cipta dilindungi.</div>
     <div>Akademi Quran, Sunnah &amp; Arabic</div>
   </div>
 </footer>
 
+<script>
+  (function(){
+    var slides = document.querySelectorAll('#heroSlideshow .slide');
+    var dots = document.querySelectorAll('#heroSlideshow .dot-btn');
+    var current = 0;
+    var timer;
+
+    function goTo(index){
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = index;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    function next(){
+      goTo((current + 1) % slides.length);
+    }
+
+    function startAuto(){
+      timer = setInterval(next, 5000);
+    }
+
+    if(slides.length){
+      startAuto();
+      dots.forEach(function(dot){
+        dot.addEventListener('click', function(){
+          clearInterval(timer);
+          goTo(parseInt(dot.dataset.slide, 10));
+          startAuto();
+        });
+      });
+    }
+  })();
+</script>
 </body>
 </html>
