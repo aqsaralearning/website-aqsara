@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aqsara Learning — Akademi Quran, Sunnah &amp; Arabic</title>
+<meta name="description" content="Belajar membaca Al-Quran dengan tajwid yang benar, memahami Sunnah, dan menguasai Bahasa Arab — dengan bimbingan yang hangat, tanpa rasa malu, kapan pun Anda mulai.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Scheherazade+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory: #F5EEDD;
+    --ivory-deep: #EEE3C8;
+    --ink: #24211A;
+    --ink-soft: #4A463C;
+    --teal: #17414B;
+    --teal-deep: #0E2C33;
+    --gold: #B4863B;
+    --henna: #9C5236;
+    --line: rgba(36,33,26,0.14);
+    --max: 1120px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(36,33,26,0.025) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(36,33,26,0.02) 0, transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+  h1,h2,h3{font-family:'Fraunces', serif; font-weight:500; letter-spacing:-0.01em;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .arabic{font-family:'Scheherazade New', serif;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,238,221,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    font-family:'Fraunces', serif; font-size:1.3rem; font-weight:600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand .mark{
+    width:30px; height:30px; border:1.5px solid var(--teal);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'Scheherazade New', serif; font-size:1.1rem; color:var(--teal);
+  }
+  .navlinks{display:flex; gap:32px; list-style:none; font-size:0.94rem; color:var(--ink-soft);}
+  .navlinks a{text-decoration:none; transition:color .2s;}
+  .navlinks a:hover{color:var(--teal);}
+  .navcta{
+    background:var(--teal); color:var(--ivory); padding:10px 20px;
+    border-radius:3px; text-decoration:none; font-size:0.88rem; font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .navtoggle{display:none; font-size:1.6rem; background:none; border:none; cursor:pointer; color:var(--teal);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:88px 0 70px; position:relative;}
+  .eyebrow{
+    font-size:0.8rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--gold); font-weight:600; margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.12; max-width:15ch; color:var(--teal-deep);
+  }
+  .hero p.lede{
+    margin-top:22px; max-width:46ch; font-size:1.12rem; color:var(--ink-soft);
+  }
+  .hero-cta{display:flex; gap:16px; margin-top:34px; flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--teal); color:var(--ivory); padding:14px 26px;
+    border-radius:3px; text-decoration:none; font-weight:600; font-size:0.95rem;
+    transition:background .2s;
+  }
+  .btn-primary:hover{background:var(--teal-deep);}
+  .btn-ghost{
+    border:1.5px solid var(--ink); color:var(--ink); padding:13px 24px;
+    border-radius:3px; text-decoration:none; font-weight:600; font-size:0.95rem;
+  }
+
+  /* signature: mushaf verse panel with tajwid coloring */
+  .verse-panel{
+    margin-top:56px; background:var(--ivory-deep); border:1px solid var(--line);
+    border-radius:4px; padding:38px 42px; position:relative; overflow:hidden;
+  }
+  .verse-panel::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold);
+  }
+  .verse-label{
+    font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--ink-soft); margin-bottom:16px; font-weight:600;
+  }
+  .verse-arabic{
+    font-family:'Scheherazade New', serif; font-size:2.1rem; text-align:right;
+    direction:rtl; line-height:2.1; color:var(--ink);
+  }
+  .verse-arabic .tajwid-1{color:var(--henna);} /* ghunnah/dengung */
+  .verse-arabic .tajwid-2{color:var(--teal);}  /* mad / panjang */
+  .verse-arabic .tajwid-3{color:var(--gold);}  /* qalqalah */
+  .verse-translation{margin-top:18px; font-size:0.95rem; color:var(--ink-soft); font-style:italic;}
+  .verse-legend{display:flex; gap:22px; margin-top:20px; flex-wrap:wrap; font-size:0.82rem; color:var(--ink-soft);}
+  .verse-legend span{display:inline-flex; align-items:center; gap:7px;}
+  .dot{width:9px; height:9px; border-radius:50%; display:inline-block;}
+
+  /* ---------- SECTION LABELS (margin note style) ---------- */
+  section{padding:78px 0; border-top:1px solid var(--line); position:relative;}
+  .marginalia{
+    display:grid; grid-template-columns:200px 1fr; gap:48px; align-items:start;
+  }
+  .marginalia .note{
+    font-family:'Fraunces', serif; font-style:italic; font-size:0.98rem;
+    color:var(--gold); border-right:1px solid var(--line); padding-right:24px;
+    position:sticky; top:110px;
+  }
+  .marginalia .note small{
+    display:block; font-family:'Plus Jakarta Sans', sans-serif; font-style:normal;
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--ink-soft); margin-top:6px;
+  }
+  .sec-title{font-size:clamp(1.7rem, 3vw, 2.3rem); color:var(--teal-deep); margin-bottom:18px;}
+  .sec-intro{max-width:58ch; color:var(--ink-soft); font-size:1.02rem;}
+
+  /* ---------- ABOUT VALUES ---------- */
+  .values{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:28px; margin-top:40px;
+  }
+  .value-card{padding:26px 0; border-top:2px solid var(--ink);}
+  .value-card h3{font-size:1.12rem; color:var(--teal-deep); margin-bottom:10px; font-weight:500;}
+  .value-card p{color:var(--ink-soft); font-size:0.95rem;}
+
+  /* ---------- PROGRAMS as "chapters" ---------- */
+  .chapters{margin-top:40px; display:flex; flex-direction:column;}
+  .chapter{
+    display:grid; grid-template-columns:110px 1fr; gap:30px;
+    padding:34px 0; border-top:1px solid var(--line);
+  }
+  .chapter:last-child{border-bottom:1px solid var(--line);}
+  .chapter-num{
+    font-family:'Scheherazade New', serif; font-size:2.6rem; color:var(--gold);
+    line-height:1;
+  }
+  .chapter-body h3{font-size:1.4rem; color:var(--teal-deep); margin-bottom:10px;}
+  .chapter-body .tag{
+    display:inline-block; font-size:0.72rem; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--henna); font-weight:700; margin-bottom:10px;
+  }
+  .chapter-body p{color:var(--ink-soft); max-width:60ch; margin-bottom:14px;}
+  .chapter-body a.learn{
+    font-size:0.9rem; font-weight:600; color:var(--teal); text-decoration:none;
+    border-bottom:1.5px solid var(--gold);
+  }
+
+  /* ---------- TESTIMONI ---------- */
+  .testi-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:40px;
+  }
+  .testi{
+    background:var(--ivory-deep); border-radius:4px; padding:28px; border:1px solid var(--line);
+  }
+  .testi p{font-size:0.96rem; color:var(--ink); margin-bottom:16px;}
+  .testi .who{font-size:0.85rem; color:var(--ink-soft); font-weight:600;}
+
+  /* ---------- CTA / KONTAK ---------- */
+  .cta-band{
+    background:var(--teal-deep); color:var(--ivory); border-radius:6px;
+    padding:56px 48px; margin-top:20px; text-align:center;
+  }
+  .cta-band h2{color:var(--ivory); font-size:clamp(1.6rem, 3vw, 2.2rem); margin-bottom:14px;}
+  .cta-band p{color:rgba(245,238,221,0.8); max-width:50ch; margin:0 auto 30px;}
+  .cta-band .btn-primary{background:var(--gold); color:var(--teal-deep);}
+  .cta-band .btn-primary:hover{background:#c99a4c;}
+
+  .contact-grid{
+    margin-top:44px; display:grid; grid-template-columns:1fr 1fr; gap:40px;
+  }
+  .contact-info div{margin-bottom:20px;}
+  .contact-info .label{font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); font-weight:700; margin-bottom:6px;}
+  .contact-info .val{font-size:1.02rem; color:var(--ink);}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line); padding:36px 0; font-size:0.85rem; color:var(--ink-soft);}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .navlinks{display:none;}
+    .navtoggle{display:block;}
+    .marginalia{grid-template-columns:1fr;}
+    .marginalia .note{border-right:none; border-bottom:1px solid var(--line); padding-right:0; padding-bottom:14px; position:static;}
+    .values{grid-template-columns:1fr;}
+    .testi-grid{grid-template-columns:1fr;}
+    .chapter{grid-template-columns:60px 1fr;}
+    .chapter-num{font-size:1.8rem;}
+    .contact-grid{grid-template-columns:1fr;}
+    .verse-panel{padding:26px 22px;}
+    .verse-arabic{font-size:1.6rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="brand"><span class="mark">ا</span> Aqsara Learning</div>
+    <ul class="navlinks">
+      <li><a href="#tentang">Tentang</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#testimoni">Testimoni</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a class="navcta" href="#kontak">Mulai Belajar</a>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap">
+    <p class="eyebrow">Akademi Quran, Sunnah &amp; Arabic</p>
+    <h1>Belum pernah terlambat untuk membaca Al-Quran dengan benar.</h1>
+    <p class="lede">Aqsara Learning membimbing orang dewasa — dari nol atau yang ingin memperbaiki bacaan — mempelajari tajwid, memahami Sunnah, dan Bahasa Arab, tanpa rasa canggung, dengan tempo masing-masing.</p>
+    <div class="hero-cta">
+      <a href="#program" class="btn-primary">Lihat Program</a>
+      <a href="#kontak" class="btn-ghost">Konsultasi Gratis</a>
+    </div>
+
+    <div class="verse-panel">
+      <p class="verse-label">Contoh koreksi bacaan — QS. Al-Fatihah: 1</p>
+      <p class="verse-arabic">
+        بِ<span class="tajwid-2">سْ</span><span class="tajwid-1">مِ</span> اللّٰ<span class="tajwid-2">هِ</span> ال<span class="tajwid-3">رَّ</span>حْ<span class="tajwid-1">مٰ</span>نِ ال<span class="tajwid-2">رَّ</span>حِيْمِ
+      </p>
+      <p class="verse-translation">"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."</p>
+      <div class="verse-legend">
+        <span><span class="dot" style="background:var(--henna)"></span> Ghunnah (dengung)</span>
+        <span><span class="dot" style="background:var(--teal)"></span> Mad (panjang)</span>
+        <span><span class="dot" style="background:var(--gold)"></span> Tasydid</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tentang">
+  <div class="wrap marginalia">
+    <div class="note">Catatan pengantar<small>Kenapa Aqsara</small></div>
+    <div>
+      <h2 class="sec-title">Belajar tanpa rasa malu.</h2>
+      <p class="sec-intro">Banyak orang dewasa menunda belajar Al-Quran karena takut ditertawakan, merasa "sudah terlambat", atau trauma dengan cara belajar yang keras di masa kecil. Aqsara dibangun untuk itu — ruang belajar yang hangat, sabar, dan menghargai proses setiap orang.</p>
+
+      <div class="values">
+        <div class="value-card">
+          <h3>Tanpa menghakimi</h3>
+          <p>Setiap kesalahan bacaan adalah bagian dari proses. Pengajar kami dilatih untuk mengoreksi dengan lembut, bukan mempermalukan.</p>
+        </div>
+        <div class="value-card">
+          <h3>Bertahap &amp; terukur</h3>
+          <p>Kurikulum disusun berjenjang — dari mengenal huruf hijaiyah hingga tartil — dengan target yang jelas di tiap tahap.</p>
+        </div>
+        <div class="value-card">
+          <h3>Fleksibel untuk dewasa sibuk</h3>
+          <p>Kelas daring, jadwal fleksibel, dan pengajar yang memahami ritme hidup orang dewasa yang bekerja atau mengurus keluarga.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap marginalia">
+    <div class="note">Daftar isi<small>Program unggulan</small></div>
+    <div>
+      <h2 class="sec-title">Tiga jalan belajar di Aqsara.</h2>
+      <p class="sec-intro">Pilih sesuai kebutuhan Anda saat ini — memperbaiki bacaan, memperdalam pemahaman, atau menguasai Bahasa Arab dari dasar.</p>
+
+      <div class="chapters">
+        <div class="chapter">
+          <div class="chapter-num">01</div>
+          <div class="chapter-body">
+            <span class="tag">Tajwid &amp; Tahsin</span>
+            <h3>The Hijr4h</h3>
+            <p>Program perjalanan hijrah bacaan — dari mengenal huruf hijaiyah, memperbaiki makhraj, hingga membaca Al-Quran dengan tajwid yang benar. Dirancang untuk pemula dewasa yang ingin mulai dari titik nol tanpa tekanan.</p>
+            <a class="learn" href="#kontak">Pelajari program ini →</a>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="chapter-num">02</div>
+          <div class="chapter-body">
+            <span class="tag">Sunnah &amp; Adab</span>
+            <h3>Mahqota</h3>
+            <p>Kelas pemahaman Sunnah dan adab keseharian — mengangkat hadits-hadits pilihan dan penjelasannya dalam konteks kehidupan modern, agar ilmu yang dipelajari benar-benar bisa diterapkan.</p>
+            <a class="learn" href="#kontak">Pelajari program ini →</a>
+          </div>
+        </div>
+        <div class="chapter">
+          <div class="chapter-num">03</div>
+          <div class="chapter-body">
+            <span class="tag">Bahasa Arab</span>
+            <h3>Tabbur Ayat</h3>
+            <p>Belajar Bahasa Arab Al-Quran secara bertahap agar dapat memahami makna ayat secara langsung — bukan sekadar menghafal terjemahan, tapi benar-benar mengerti apa yang dibaca.</p>
+            <a class="learn" href="#kontak">Pelajari program ini →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="testimoni">
+  <div class="wrap marginalia">
+    <div class="note">Suara mereka<small>Testimoni</small></div>
+    <div>
+      <h2 class="sec-title">Cerita dari yang sudah memulai.</h2>
+      <div class="testi-grid">
+        <div class="testi">
+          <p>"Umur saya sudah 34 tahun dan baru berani belajar tajwid dari nol. Ternyata prosesnya jauh lebih menyenangkan dari yang saya bayangkan."</p>
+          <div class="who">— Peserta The Hijr4h</div>
+        </div>
+        <div class="testi">
+          <p>"Kelas Mahqota bikin saya memahami hadits bukan cuma hafal, tapi juga tahu konteks dan cara mengamalkannya sehari-hari."</p>
+          <div class="who">— Peserta Mahqota</div>
+        </div>
+        <div class="testi">
+          <p>"Baru kali ini saya bisa membaca ayat dan langsung mengerti artinya tanpa buka terjemahan. Tabbur Ayat mengubah cara saya membaca Quran."</p>
+          <div class="who">— Peserta Tabbur Ayat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2>Mulai langkah pertama Anda.</h2>
+      <p>Konsultasikan kebutuhan belajar Anda secara gratis. Tim kami akan membantu menentukan program yang paling sesuai.</p>
+      <a class="btn-primary" href="https://wa.me/6281234567890" target="_blank" rel="noopener">Chat via WhatsApp</a>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div>
+          <div class="label">WhatsApp</div>
+          <div class="val">+62 812-3456-7890</div>
+        </div>
+        <div>
+          <div class="label">Email</div>
+          <div class="val">halo@aqsaralearning.id</div>
+        </div>
+        <div>
+          <div class="label">Instagram</div>
+          <div class="val">@aqsaralearning</div>
+        </div>
+      </div>
+      <div class="contact-info">
+        <div>
+          <div class="label">Jam Layanan</div>
+          <div class="val">Senin – Sabtu, 09.00 – 17.00 WIB</div>
+        </div>
+        <div>
+          <div class="label">Metode Belajar</div>
+          <div class="val">Daring (online), kelompok kecil &amp; privat</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Aqsara Learning. Seluruh hak cipta dilindungi.</div>
+    <div>Akademi Quran, Sunnah &amp; Arabic</div>
+  </div>
+</footer>
+
+</body>
+</html>
