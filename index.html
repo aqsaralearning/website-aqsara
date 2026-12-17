@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aqsara Learning — Pendidikan Qur'ani & Akademik Modern</title>
+  <title>Aqsara Learning — Akademi Quran, Sunnah & Arabic</title>
+  <meta name="description" content="Aqsara Learning membimbing orang dewasa belajar Tajwid, Sunnah, dan Bahasa Arab Al-Quran secara bertahap, tanpa rasa canggung, dengan tempo masing-masing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -44,44 +45,38 @@
       line-height: 1.6;
       overflow-x: hidden;
     }
-
     h1, h2, h3, h4 {
       font-family: var(--font-serif);
       color: var(--ink);
       letter-spacing: -0.025em;
     }
-
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; }
 
-    .container {
-      max-width: var(--container);
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: var(--container); margin: 0 auto; padding: 0 20px; }
 
-    /* NAVIGASI PIL MELAYANG */
+    /* NAVIGASI */
     .nav-wrap {
       position: fixed;
-      top: 16px;
+      top: 14px;
       left: 0;
       right: 0;
       z-index: 100;
-      padding: 0 20px;
+      padding: 0 16px;
     }
     .nav-pill {
       max-width: 1180px;
       margin: 0 auto;
       height: 62px;
-      background: rgba(241, 250, 245, 0.94);
+      background: rgba(241, 250, 245, 0.95);
       backdrop-filter: blur(12px);
       border-radius: 999px;
       padding: 0 10px 0 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.16);
-      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 10px 36px rgba(0,0,0,0.14);
+      border: 1px solid rgba(255,255,255,0.7);
     }
     .brand {
       display: flex;
@@ -89,7 +84,7 @@
       gap: 10px;
       font-family: var(--font-serif);
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--teal-900);
     }
     .brand-icon {
@@ -100,18 +95,42 @@
       display: grid;
       place-items: center;
       color: var(--gold);
-      font-size: 0.95rem;
       font-weight: 800;
     }
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--ink);
     }
     .nav-links a:hover { color: var(--teal-600); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .menu-btn {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--teal-900);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .mobile-menu {
+      display: none;
+      max-width: 1180px;
+      margin: 8px auto 0;
+      background: #fff;
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a { padding: 10px 14px; border-radius: 12px; font-weight: 600; color: var(--ink); }
+    .mobile-menu a:hover { background: var(--mint); }
 
     /* TOMBOL */
     .btn {
@@ -135,37 +154,26 @@
     .btn-outline { background: transparent; border: 1.5px solid var(--teal-700); color: var(--teal-800); }
     .btn-outline:hover { background: var(--mint); }
 
-    /* HERO FOTO PENUH */
+    /* HERO */
     .hero-outer { padding: 14px 14px 0; }
     .hero {
       position: relative;
-      min-height: 700px;
+      min-height: 680px;
       border-radius: 40px;
       overflow: hidden;
       background:
-        linear-gradient(to top, rgba(4,56,44,.95), rgba(4,56,44,.72) 38%, rgba(4,56,44,.22) 70%, rgba(4,56,44,.32)),
+        linear-gradient(to top, rgba(4,56,44,.96), rgba(4,56,44,.80) 40%, rgba(4,56,44,.32) 75%, rgba(4,56,44,.42)),
         url('https://images.pexels.com/photos/8164415/pexels-photo-8164415.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover no-repeat;
       display: flex;
       align-items: flex-end;
-      padding: 110px 44px 80px;
-    }
-    .hero-badge-top {
-      position: absolute;
-      top: 94px;
-      right: 36px;
-      background: var(--gold);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.82rem;
-      padding: 8px 16px;
-      border-radius: 999px;
+      padding: 112px 44px 72px;
     }
     .hero-grid {
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: 1.25fr 0.75fr;
       gap: 32px;
       align-items: flex-end;
     }
@@ -173,7 +181,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      color: #D3F3E3;
+      color: var(--mint);
       font-size: 0.85rem;
       font-weight: 600;
       margin-bottom: 14px;
@@ -186,64 +194,52 @@
       border-radius: 50%;
     }
     .hero h1 {
-      font-size: clamp(2.5rem, 6vw, 4.8rem);
-      line-height: 1.02;
+      font-size: clamp(2.3rem, 5.2vw, 4.3rem);
+      line-height: 1.04;
       color: #fff;
       margin-bottom: 18px;
     }
     .hero h1 span { color: var(--gold); font-weight: 800; }
-    .hero p {
-      color: #E2F5EB;
-      font-size: 1.08rem;
-      max-width: 560px;
-      margin-bottom: 26px;
-    }
+    .hero p { color: #E2F5EB; font-size: 1.05rem; max-width: 580px; margin-bottom: 26px; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .prayer-glass {
-      background: rgba(4, 56, 44, 0.78);
+    .hero-sample {
+      background: rgba(4, 56, 44, 0.84);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 24px;
-      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 26px;
+      padding: 22px;
       color: #fff;
     }
-    .prayer-glass small { color: var(--mint); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; }
-    .prayer-glass h3 { color: var(--gold); font-size: 1.8rem; margin: 4px 0; }
-
-    /* BILAH STATISTIK */
-    .stats-bar {
-      max-width: 1120px;
-      margin: -42px auto 0;
-      position: relative;
-      z-index: 10;
-      background: #fff;
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      padding: 24px 32px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      text-align: center;
+    .hero-sample small { color: var(--gold); font-weight: 700; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .sample-ar {
+      font-family: var(--font-quran);
+      font-size: 1.65rem;
+      line-height: 2.1;
+      direction: rtl;
+      text-align: right;
+      margin: 10px 0 6px;
+      color: #fff;
     }
-    .stat-item strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 2rem;
-      color: var(--teal-900);
-      line-height: 1.1;
+    .sample-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .sample-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(211, 243, 227, 0.16);
+      color: var(--mint);
     }
-    .stat-item span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 
-    /* SECTION UMUM */
-    section { padding: 80px 0; }
+    /* SECTION */
+    section { padding: 76px 0; }
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       border-bottom: 1.5px solid var(--ink);
       padding-bottom: 16px;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       gap: 16px;
     }
     .section-label {
@@ -254,77 +250,93 @@
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.05; }
+    .section-head h2 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); line-height: 1.06; }
     .section-head h2 span { color: var(--teal-600); }
 
-    /* PITA AYAT & JADWAL SHOLAT */
-    .dark-band {
+    /* KENAPA AQSARA */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+    .why-card {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 24px;
+      padding: 26px;
+    }
+    .why-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+
+    /* PROGRAM */
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .program-card {
+      border-radius: 28px;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 300px;
+    }
+    .program-card.dark { background: var(--teal-900); color: #E2F5EB; }
+    .program-card.dark h3 { color: #fff; }
+    .program-card.mint { background: var(--mint); color: var(--ink); }
+    .program-card.sand { background: var(--sand); color: var(--ink); }
+    .program-meta { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.82; margin-bottom: 10px; }
+    .program-card h3 { font-size: 1.65rem; margin-bottom: 12px; }
+    .program-link {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 0;
+    }
+    .program-link:hover { text-decoration: underline; }
+
+    /* PITA JADWAL SHOLAT */
+    .prayer-band {
       background: var(--teal-900);
       color: #fff;
-      border-radius: 36px;
-      padding: 44px;
+      border-radius: 32px;
+      padding: 32px 36px;
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 40px;
+      grid-template-columns: 1fr 2fr;
+      gap: 28px;
+      align-items: center;
     }
-    .ayat-arabic {
-      font-family: var(--font-quran);
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      line-height: 2.15;
-      direction: rtl;
-      text-align: right;
-      color: #fff;
-      margin: 14px 0;
-    }
-    .ayat-trans { color: #D3F3E3; font-size: 0.98rem; margin-bottom: 8px; }
-    .prayer-list {
-      border-left: 1px solid rgba(255,255,255,0.18);
-      padding-left: 32px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 10px;
-    }
-    .prayer-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-weight: 600;
-    }
-    .prayer-row.next { background: var(--gold); color: var(--ink); }
-
-    /* PROGRAM BENTO */
-    .bento-grid {
+    .prayer-items {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr 0.8fr;
-      gap: 20px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
     }
-    .bento-card {
-      border-radius: 28px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 240px;
+    .prayer-box {
+      background: rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 14px 10px;
+      text-align: center;
     }
-    .bento-card.dark { background: var(--teal-900); color: #fff; grid-row: span 2; }
-    .bento-card.dark h3 { color: #fff; font-size: 1.8rem; margin-bottom: 10px; }
-    .bento-card.mint { background: var(--mint); }
-    .bento-card.sand { background: var(--sand); }
-    .bento-card.clay { background: var(--clay-soft); }
-    .bento-card.gold { background: var(--gold); }
-    .bento-num { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; opacity: 0.8; margin-bottom: 12px; }
+    .prayer-box.next { background: var(--gold); color: var(--ink); }
+    .prayer-box small { display: block; font-size: 0.78rem; opacity: 0.85; font-weight: 600; }
+    .prayer-box strong { font-family: var(--font-serif); font-size: 1.25rem; }
 
-    /* PEMBACA AL-QUR'AN */
+    /* AL-QUR'AN DIGITAL */
     .quran-app {
       background: #fff;
       border: 1.5px solid var(--line);
       border-radius: 32px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 300px 1fr;
-      min-height: 540px;
+      grid-template-columns: 290px 1fr;
+      min-height: 520px;
       box-shadow: var(--shadow);
     }
     .quran-sidebar {
@@ -332,12 +344,9 @@
       border-right: 1px solid var(--line);
       display: flex;
       flex-direction: column;
-      max-height: 580px;
+      max-height: 560px;
     }
-    .quran-search {
-      padding: 14px;
-      border-bottom: 1px solid var(--line);
-    }
+    .quran-search { padding: 14px; border-bottom: 1px solid var(--line); }
     .quran-search input {
       width: 100%;
       height: 42px;
@@ -347,7 +356,6 @@
       font-family: inherit;
       outline: none;
     }
-    .quran-search input:focus { border-color: var(--teal-600); box-shadow: 0 0 0 3px var(--gold-soft); }
     .surah-list { overflow-y: auto; flex: 1; padding: 8px; }
     .surah-item {
       width: 100%;
@@ -362,35 +370,23 @@
     }
     .surah-item:hover, .surah-item.active { background: var(--mint); }
     .surah-item .ar { font-family: var(--font-quran); font-size: 1.15rem; color: var(--teal-900); }
-    .quran-main {
-      padding: 24px 28px;
-      max-height: 580px;
-      overflow-y: auto;
-    }
+    .quran-main { padding: 24px 28px; max-height: 560px; overflow-y: auto; }
     .quran-header {
       background: var(--teal-900);
       color: #fff;
-      padding: 20px 24px;
+      padding: 18px 22px;
       border-radius: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
     }
-    .quran-header h3 { color: var(--gold); font-size: 1.5rem; }
-    .ayat-card {
-      padding: 18px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .ayat-card.playing { background: var(--gold-soft); padding: 18px 14px; border-radius: 16px; }
-    .ayat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+    .quran-header h3 { color: var(--gold); font-size: 1.45rem; }
+    .ayat-card { padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .ayat-card.playing { background: var(--gold-soft); padding: 16px 14px; border-radius: 16px; }
+    .ayat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .ayat-num {
       display: inline-grid;
       place-items: center;
@@ -404,104 +400,122 @@
     }
     .ayat-text-ar {
       font-family: var(--font-quran);
-      font-size: 1.85rem;
+      font-size: 1.8rem;
       line-height: 2.2;
       direction: rtl;
       text-align: right;
       color: var(--ink);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .ayat-latin { font-size: 0.9rem; font-style: italic; color: var(--teal-700); margin-bottom: 6px; }
-    .ayat-id { font-size: 0.96rem; color: var(--body); }
+    .ayat-id { font-size: 0.95rem; color: var(--body); }
 
-    /* PPDB */
-    .ppdb-panel {
-      background: var(--sand);
-      border-radius: 36px;
-      padding: 48px;
+    /* TESTIMONI */
+    .testi-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
     }
-    .ppdb-steps {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-top: 24px;
+    .testi-card {
+      border-top: 2px solid var(--ink);
+      padding-top: 20px;
     }
-    .step-box {
-      background: rgba(255,255,255,0.7);
-      padding: 18px;
-      border-radius: 18px;
-    }
-    .step-box strong { color: var(--teal-900); display: block; margin-bottom: 4px; }
-    .ppdb-card {
-      background: var(--teal-900);
-      color: #fff;
-      padding: 28px;
-      border-radius: 26px;
-    }
-    .progress-bar {
-      height: 10px;
-      background: rgba(255,255,255,0.2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 14px 0 8px;
-    }
-    .progress-fill { height: 100%; width: 68%; background: var(--gold); }
+    .testi-card p { font-size: 1.02rem; color: var(--ink); margin-bottom: 12px; }
+    .testi-card small { font-weight: 700; color: var(--teal-700); }
 
     /* FAQ */
-    .faq-item {
-      border-top: 1.5px solid var(--ink);
-      padding: 18px 0;
-    }
+    .faq-item { border-top: 1.5px solid var(--ink); padding: 18px 0; }
     .faq-item summary {
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--ink);
       cursor: pointer;
     }
     .faq-item p { margin-top: 10px; color: var(--body); }
 
+    /* KONTAK */
+    .contact-panel {
+      background: var(--sand);
+      border-radius: 36px;
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 12px; }
+    .contact-item {
+      background: rgba(255,255,255,0.75);
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 0.94rem;
+    }
+    .contact-item strong { display: block; color: var(--teal-900); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
     /* FOOTER */
     footer {
       background: var(--teal-900);
       color: #D3F3E3;
-      padding: 60px 0 32px;
+      padding: 52px 0 28px;
       border-radius: 40px 40px 0 0;
     }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 32px;
-      margin-bottom: 36px;
-    }
-    footer h4 { color: var(--gold); margin-bottom: 12px; }
-    footer a { display: block; margin-bottom: 8px; font-size: 0.92rem; }
-    footer a:hover { color: #fff; }
     .footer-copy {
-      border-top: 1px solid rgba(255,255,255,0.15);
+      border-top: 1px solid rgba(255,255,255,0.16);
       padding-top: 20px;
-      font-size: 0.85rem;
+      margin-top: 24px;
+      font-size: 0.86rem;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .hero { padding: 100px 24px 70px; min-height: 620px; }
-      .hero-badge-top { display: none; }
-      .hero-grid, .dark-band, .bento-grid, .quran-app, .ppdb-panel, .footer-grid {
+    /* MODAL DETAIL PROGRAM */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 56, 44, 0.7);
+      backdrop-filter: blur(4px);
+      display: none;
+      place-items: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 28px;
+      padding: 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--mint);
+      color: var(--teal-900);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .modal h3 { font-size: 1.7rem; margin: 6px 0 12px; }
+    .modal ul { padding-left: 18px; margin: 14px 0 22px; }
+    .modal li { margin-bottom: 6px; }
+
+    @media (max-width: 960px) {
+      .nav-links, .nav-actions .btn-gold { display: none; }
+      .menu-btn { display: inline-grid; place-items: center; }
+      .hero { padding: 100px 22px 52px; min-height: 580px; }
+      .hero-grid, .why-grid, .program-grid, .prayer-band, .quran-app, .testi-grid, .contact-panel {
         grid-template-columns: 1fr;
       }
-      .bento-card.dark { grid-row: auto; }
-      .prayer-list { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 20px; }
-      .stats-bar { grid-template-columns: repeat(2, 1fr); margin: -30px 16px 0; }
-      .ppdb-steps { grid-template-columns: 1fr; }
+      .prayer-items { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
@@ -515,113 +529,136 @@
         Aqsara Learning
       </a>
       <div class="nav-links">
+        <a href="#tentang">Tentang</a>
         <a href="#program">Program</a>
         <a href="#alquran">Al-Qur'an Digital</a>
-        <a href="#ppdb">PPDB</a>
-        <a href="#faq">FAQ</a>
+        <a href="#testimoni">Testimoni</a>
+        <a href="#kontak">Kontak</a>
       </div>
-      <a href="#ppdb" class="btn btn-gold">Daftar Sekarang</a>
+      <div class="nav-actions">
+        <a href="#kontak" class="btn btn-gold">Mulai Belajar</a>
+        <button class="menu-btn" id="menu-toggle" aria-label="Buka Menu">☰</button>
+      </div>
     </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#tentang">Tentang</a>
+      <a href="#program">Program</a>
+      <a href="#alquran">Al-Qur'an Digital</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontak">Mulai Belajar / Kontak</a>
+    </div>
   </div>
 
   <!-- HERO -->
   <div class="hero-outer">
     <header class="hero">
-      <div class="hero-badge-top">Pendaftaran Gelombang Baru Dibuka</div>
       <div class="hero-grid">
         <div>
-          <div class="hero-kicker">Aqsara Learning · Pendidikan Qur'ani & Akademik Modern</div>
-          <h1>Tumbuh dengan <span>Al-Qur'an</span> dan Adab yang Kuat.</h1>
-          <p>Pendidikan terpadu tahfidz, bahasa Arab, dan sains untuk mencetak generasi berkarakter, mandiri, dan siap menghadapi masa depan.</p>
+          <div class="hero-kicker">Akademi Quran, Sunnah & Arabic</div>
+          <h1>Belum pernah terlambat untuk membaca <span>Al-Quran</span> dengan benar.</h1>
+          <p>Aqsara Learning membimbing orang dewasa — dari nol atau yang ingin memperbaiki bacaan — mempelajari tajwid, memahami Sunnah, dan Bahasa Arab, tanpa rasa canggung, dengan tempo masing-masing.</p>
           <div class="hero-actions">
-            <a href="#ppdb" class="btn btn-gold">Daftar PPDB 2027</a>
-            <a href="#alquran" class="btn btn-white">Buka Al-Qur'an Digital</a>
+            <a href="#program" class="btn btn-gold">Lihat Program</a>
+            <a href="https://wa.me/628568832165?text=Assalamu'alaikum%20Aqsara%20Learning,%20saya%20ingin%20konsultasi%20gratis%20mengenai%20program%20belajar." target="_blank" class="btn btn-white">Konsultasi Gratis</a>
           </div>
         </div>
-        <div class="prayer-glass">
-          <small>Jadwal Sholat · Depok & Sekitarnya</small>
-          <h3 id="hero-next-prayer">Memuat...</h3>
-          <div id="hero-prayer-time" style="font-size:0.95rem; opacity:0.9;">Mengambil data jadwal sholat...</div>
+        <div class="hero-sample">
+          <small>Contoh koreksi bacaan — QS. Al-Fatihah: 1</small>
+          <div class="sample-ar" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+          <div style="font-size:0.9rem; color:#D3F3E3;">"Dengan nama Allah Yang Maha Pengasih, Maha Penyayang."</div>
+          <div class="sample-tags">
+            <span class="sample-tag">Ghunnah (dengung)</span>
+            <span class="sample-tag">Mad (panjang)</span>
+            <span class="sample-tag">Tasydid</span>
+          </div>
         </div>
       </div>
     </header>
   </div>
 
-  <!-- BILAH STATISTIK -->
-  <div class="stats-bar">
-    <div class="stat-item"><strong>114</strong><span>Surat Al-Qur'an Digital</span></div>
-    <div class="stat-item"><strong>30 Juz</strong><span>Program Tahfidz</span></div>
-    <div class="stat-item"><strong>100%</strong><span>Terintegrasi Digital</span></div>
-    <div class="stat-item"><strong>2027</strong><span>Tahun Ajaran Baru</span></div>
-  </div>
-
-  <!-- PITA AYAT & JADWAL SHOLAT -->
-  <section>
+  <!-- TENTANG / KENAPA AQSARA -->
+  <section id="tentang">
     <div class="container">
-      <div class="dark-band">
+      <div class="section-head">
         <div>
-          <div class="section-label" style="color:var(--gold);">Ayat Pilihan Hari Ini</div>
-          <div class="ayat-arabic">وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ</div>
-          <p class="ayat-trans">"Dan sungguh, telah Kami mudahkan Al-Qur'an untuk peringatan, maka adakah orang yang mau mengambil pelajaran?"</p>
-          <small style="color:var(--mint);">QS. Al-Qamar: 17</small>
+          <div class="section-label">Catatan Pengantar · Kenapa Aqsara</div>
+          <h2>Belajar tanpa <span>rasa malu.</span></h2>
         </div>
-        <div class="prayer-list" id="prayer-list">
-          <div style="font-size:0.85rem; color:var(--mint); margin-bottom:4px;">Jadwal Sholat Hari Ini</div>
-          <div class="prayer-row"><span>Subuh</span><span id="p-subuh">--:--</span></div>
-          <div class="prayer-row"><span>Dzuhur</span><span id="p-dzuhur">--:--</span></div>
-          <div class="prayer-row"><span>Ashar</span><span id="p-ashar">--:--</span></div>
-          <div class="prayer-row"><span>Maghrib</span><span id="p-maghrib">--:--</span></div>
-          <div class="prayer-row"><span>Isya</span><span id="p-isya">--:--</span></div>
+      </div>
+      <p style="max-width:760px; font-size:1.05rem;">Banyak orang dewasa menunda belajar Al-Quran karena takut ditertawakan, merasa "sudah terlambat", atau trauma dengan cara belajar yang keras di masa kecil. Aqsara dibangun untuk itu — ruang belajar yang hangat, sabar, dan menghargai proses setiap orang.</p>
+      <div class="why-grid">
+        <div class="why-card">
+          <h3>Tanpa menghakimi</h3>
+          <p>Setiap kesalahan bacaan adalah bagian dari proses. Pengajar kami dilatih untuk mengoreksi dengan lembut, bukan mempermalukan.</p>
+        </div>
+        <div class="why-card">
+          <h3>Bertahap & terukur</h3>
+          <p>Kurikulum disusun berjenjang — dari mengenal huruf hijaiyah hingga tartil — dengan target yang jelas di tiap tahap.</p>
+        </div>
+        <div class="why-card">
+          <h3>Fleksibel untuk dewasa sibuk</h3>
+          <p>Kelas daring, jadwal fleksibel, dan pengajar yang memahami ritme hidup orang dewasa yang bekerja atau mengurus keluarga.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PROGRAM -->
+  <!-- JADWAL SHOLAT -->
+  <section style="padding-top:0; padding-bottom:24px;">
+    <div class="container">
+      <div class="prayer-band">
+        <div>
+          <div class="section-label" style="color:var(--gold);">Jadwal Sholat Hari Ini</div>
+          <h3 style="color:#fff; font-size:1.6rem;">Depok & Sekitarnya</h3>
+          <small id="prayer-date" style="color:var(--mint);">Memuat tanggal...</small>
+        </div>
+        <div class="prayer-items" id="prayer-items">
+          <div class="prayer-box"><small>Subuh</small><strong id="p-subuh">--:--</strong></div>
+          <div class="prayer-box"><small>Dzuhur</small><strong id="p-dzuhur">--:--</strong></div>
+          <div class="prayer-box"><small>Ashar</small><strong id="p-ashar">--:--</strong></div>
+          <div class="prayer-box"><small>Maghrib</small><strong id="p-maghrib">--:--</strong></div>
+          <div class="prayer-box"><small>Isya</small><strong id="p-isya">--:--</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAM UNGGULAN -->
   <section id="program">
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-label">01 — Program Unggulan</div>
-          <h2>Kurikulum <span>Terpadu</span></h2>
+          <div class="section-label">Daftar Isi · Program Unggulan</div>
+          <h2>Tiga jalan belajar di <span>Aqsara.</span></h2>
         </div>
       </div>
-      <div class="bento-grid">
-        <div class="bento-card dark">
+      <div class="program-grid">
+        <div class="program-card dark">
           <div>
-            <div class="bento-num">01 · UNGGULAN</div>
-            <h3>Tahfidz Al-Qur'an</h3>
-            <p style="color:#D3F3E3;">Halaqah harian terstruktur dengan setoran ziyadah, muroja'ah, dan tasmi' berkala. Orang tua dapat memantau perkembangan hafalan secara transparan.</p>
+            <div class="program-meta">01 · Tajwid & Tahsin</div>
+            <h3>The Hijr4h</h3>
+            <p>Program perjalanan hijrah bacaan — dari mengenal huruf hijaiyah, memperbaiki makhraj, hingga membaca Al-Quran dengan tajwid yang benar. Dirancang untuk pemula dewasa yang ingin mulai dari titik nol tanpa tekanan.</p>
           </div>
-          <a href="#ppdb" class="btn btn-gold" style="align-self:flex-start; margin-top:20px;">Info Program</a>
+          <button class="program-link" onclick="openProgram('hijrah')">Pelajari program ini →</button>
         </div>
-        <div class="bento-card mint">
+
+        <div class="program-card mint">
           <div>
-            <div class="bento-num">02</div>
-            <h3>Bahasa Arab</h3>
-            <p>Pembelajaran bahasa Arab aktif menggunakan metode teruji untuk memahami Al-Qur'an dan literatur Islam.</p>
+            <div class="program-meta">02 · Sunnah & Adab</div>
+            <h3>Mahqota</h3>
+            <p>Kelas pemahaman Sunnah dan adab keseharian — mengangkat hadits-hadits pilihan dan penjelasannya dalam konteks kehidupan modern, agar ilmu yang dipelajari benar-benar bisa diterapkan.</p>
           </div>
+          <button class="program-link" onclick="openProgram('mahqota')">Pelajari program ini →</button>
         </div>
-        <div class="bento-card sand">
+
+        <div class="program-card sand">
           <div>
-            <div class="bento-num">03</div>
-            <h3>Tahsin & Tajwid</h3>
-            <p>Perbaikan makharijul huruf dan sifatul huruf secara talaqqi bersama pengajar bersertifikat.</p>
+            <div class="program-meta">03 · Bahasa Arab</div>
+            <h3>Tabbur Ayat</h3>
+            <p>Belajar Bahasa Arab Al-Quran secara bertahap agar dapat memahami makna ayat secara langsung — bukan sekadar menghafal terjemahan, tapi benar-benar mengerti apa yang dibaca.</p>
           </div>
-        </div>
-        <div class="bento-card clay">
-          <div>
-            <div class="bento-num">04</div>
-            <h3>Adab & Karakter</h3>
-            <p>Pembiasaan ibadah harian, kemandirian, dan akhlak mulia dalam lingkungan yang hangat.</p>
-          </div>
-        </div>
-        <div class="bento-card gold">
-          <div>
-            <div class="bento-num">05</div>
-            <h3>Literasi & Sains</h3>
-            <p>Penguatan kemampuan berpikir kritis, literasi digital, dan dasar akademik yang kokoh.</p>
-          </div>
+          <button class="program-link" onclick="openProgram('tabbur')">Pelajari program ini →</button>
         </div>
       </div>
     </div>
@@ -632,22 +669,21 @@
     <div class="container">
       <div class="section-head">
         <div>
-          <div class="section-label">02 — Al-Qur'an Digital</div>
+          <div class="section-label">Fasilitas Gratis · Al-Qur'an Digital</div>
           <h2>Baca & Dengarkan <span>Murottal</span></h2>
         </div>
         <small style="color:var(--muted);">Sumber data: equran.id</small>
       </div>
-
       <div class="quran-app">
         <aside class="quran-sidebar">
           <div class="quran-search">
-            <input type="text" id="surah-search" placeholder="Cari surat (mis. Yasin, 36)..." />
+            <input type="text" id="surah-search" placeholder="Cari surat (mis. Al-Fatihah, 36)..." />
           </div>
           <div class="surah-list" id="surah-list">
             <div style="padding:16px; color:var(--muted);">Memuat daftar surat...</div>
           </div>
         </aside>
-        <div class="quran-main" id="quran-main">
+        <div class="quran-main">
           <div class="quran-header">
             <div>
               <h3 id="current-surah-title">Pilih Surat</h3>
@@ -661,26 +697,293 @@
     </div>
   </section>
 
-  <!-- PPDB -->
-  <section id="ppdb">
+  <!-- TESTIMONI -->
+  <section id="testimoni">
     <div class="container">
-      <div class="ppdb-panel">
+      <div class="section-head">
         <div>
-          <div class="section-label">03 — PPDB Online</div>
-          <h2 style="font-size:clamp(2rem,4vw,2.8rem);">Alur Pendaftaran <span>Santri Baru</span></h2>
-          <div class="ppdb-steps">
-            <div class="step-box"><strong>1. Isi Formulir</strong>Lengkapi data calon santri & wali secara online.</div>
-            <div class="step-box"><strong>2. Verifikasi</strong>Panitia memeriksa kelengkapan berkas.</div>
-            <div class="step-box"><strong>3. Observasi</strong>Sesi baca Al-Qur'an & wawancara wali.</div>
-            <div class="step-box"><strong>4. Daftar Ulang</strong>Pengumuman hasil & konfirmasi penempatan.</div>
-          </div>
+          <div class="section-label">Suara Mereka · Testimoni</div>
+          <h2>Cerita dari yang sudah <span>memulai.</span></h2>
         </div>
-        <div class="ppdb-card">
-          <div class="section-label" style="color:var(--gold);">Gelombang 1 · 2027/2028</div>
-          <h3 style="color:#fff; font-size:1.6rem;">Kuota Terbatas</h3>
-          <div class="progress-bar"><div class="progress-fill"></div></div>
-          <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--mint); margin-bottom:22px;">
-            <span>68% terisi</span>
-            <span>Pendaftaran dibuka</span>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>"Umur saya sudah 34 tahun dan baru berani belajar tajwid dari nol. Ternyata prosesnya jauh lebih menyenangkan dari yang saya bayangkan."</p>
+          <small>— Peserta The Hijr4h</small>
+        </div>
+        <div class="testi-card">
+          <p>"Kelas Mahqota bikin saya memahami hadits bukan cuma hafal, tapi juga tahu konteks dan cara mengamalkannya sehari-hari."</p>
+          <small>— Peserta Mahqota</small>
+        </div>
+        <div class="testi-card">
+          <p>"Baru kali ini saya bisa membaca ayat dan langsung mengerti artinya tanpa buka terjemahan. Tabbur Ayat mengubah cara saya membaca Quran."</p>
+          <small>— Peserta Tabbur Ayat</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Tanya Jawab</div>
+          <h2>Pertanyaan <span>Umum</span></h2>
+        </div>
+      </div>
+      <details class="faq-item" open>
+        <summary>Saya sama sekali belum bisa membaca Al-Quran, apakah boleh ikut?</summary>
+        <p>Sangat boleh. Program <strong>The Hijr4h</strong> memang dirancang khusus bagi orang dewasa yang ingin memulai dari titik nol tanpa rasa canggung.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Bagaimana sistem kelasnya?</summary>
+        <p>Semua kelas dilaksanakan secara daring (online) dalam format kelompok kecil atau privat, sehingga koreksi bacaan lebih maksimal dan jadwal fleksibel.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Bagaimana cara memilih program yang paling cocok?</summary>
+        <p>Silakan klik tombol <strong>Chat via WhatsApp</strong> di bawah untuk konsultasi gratis bersama tim Aqsara Learning.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- KONTAK / MULAI BELAJAR -->
+  <section id="kontak">
+    <div class="container">
+      <div class="contact-panel">
+        <div>
+          <div class="section-label">Mulai Langkah Pertama Anda</div>
+          <h2 style="font-size:clamp(2rem,4vw,2.8rem); margin-bottom:14px;">Konsultasikan kebutuhan belajar Anda secara <span>gratis.</span></h2>
+          <p style="margin-bottom:24px;">Tim kami akan membantu menentukan program yang paling sesuai dengan level dan jadwal Anda.</p>
+          <a href="https://wa.me/628568832165?text=Assalamu'alaikum%20Aqsara%20Learning,%20saya%20ingin%20konsultasi%20gratis." target="_blank" class="btn btn-primary">Chat via WhatsApp</a>
+        </div>
+        <div class="contact-info">
+          <div class="contact-item"><strong>WhatsApp</strong>0856-8832-165</div>
+          <div class="contact-item"><strong>Email</strong>aqsaralearning@gmail.com</div>
+          <div class="contact-item"><strong>Instagram</strong>@aqsaralearning</div>
+          <div class="contact-item"><strong>Jam Layanan</strong>Senin – Sabtu, 09.00 – 17.00 WIB</div>
+          <div class="contact-item"><strong>Metode Belajar</strong>Daring (online), kelompok kecil & privat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center;">
+        <div>
+          <h4 style="color:var(--gold); font-size:1.3rem;">Aqsara Learning</h4>
+          <p style="font-size:0.9rem;">Akademi Quran, Sunnah & Arabic</p>
+        </div>
+        <div style="display:flex; gap:18px; font-size:0.9rem;">
+          <a href="#tentang">Tentang</a>
+          <a href="#program">Program</a>
+          <a href="#alquran">Al-Qur'an Digital</a>
+          <a href="#kontak">Kontak</a>
+        </div>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 Aqsara Learning. Seluruh hak cipta dilindungi.</span>
+        <span>Sumber Al-Qur'an: equran.id · Jadwal Sholat: api.myquran.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DETAIL PROGRAM -->
+  <div class="modal-backdrop" id="program-modal" onclick="if(event.target===this) closeProgram()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeProgram()" aria-label="Tutup">✕</button>
+      <div class="section-label" id="modal-label">Program</div>
+      <h3 id="modal-title">Judul Program</h3>
+      <p id="modal-desc"></p>
+      <ul id="modal-list"></ul>
+      <a id="modal-wa" href="#" target="_blank" class="btn btn-primary" style="width:100%;">Daftar / Konsultasi via WhatsApp</a>
+    </div>
+  </div>
+
+  <audio id="audio-player" preload="none"></audio>
+
+  <script>
+    // Menu HP
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+    // Modal Detail Program
+    const programs = {
+      hijrah: {
+        label: '01 · Tajwid & Tahsin',
+        title: 'The Hijr4h',
+        desc: 'Program perjalanan hijrah bacaan Al-Quran khusus pemula dewasa — dari nol hingga membaca tartil dengan tajwid yang benar tanpa tekanan.',
+        items: [
+          'Pengenalan huruf hijaiyah & makharijul huruf secara bertahap',
+          'Koreksi bacaan lembut dan personal (kelompok kecil / privat)',
+          'Target jelas di setiap level hingga mampu membaca mandiri',
+          'Jadwal fleksibel untuk pekerja & orang tua sibuk'
+        ],
+        wa: "https://wa.me/628568832165?text=Assalamu'alaikum%20Aqsara%20Learning,%20saya%20tertarik%20dengan%20program%20The%20Hijr4h."
+      },
+      mahqota: {
+        label: '02 · Sunnah & Adab',
+        title: 'Mahqota',
+        desc: 'Kelas pemahaman Sunnah dan adab keseharian yang mengupas hadits-hadits pilihan dalam konteks kehidupan modern.',
+        items: [
+          'Memahami konteks dan makna hadits, bukan sekadar menghafal',
+          'Penerapan adab islami di rumah, pekerjaan, dan masyarakat',
+          'Diskusi hangat & interaktif secara daring',
+          'Cocok untuk dewasa yang ingin memperdalam pemahaman agama'
+        ],
+        wa: "https://wa.me/628568832165?text=Assalamu'alaikum%20Aqsara%20Learning,%20saya%20tertarik%20dengan%20program%20Mahqota."
+      },
+      tabbur: {
+        label: '03 · Bahasa Arab',
+        title: 'Tabbur Ayat',
+        desc: 'Belajar Bahasa Arab Al-Quran secara bertahap agar dapat memahami makna ayat secara langsung saat membaca maupun sholat.',
+        items: [
+          'Pendekatan praktis dari kosakata & pola yang sering muncul di Al-Quran',
+          'Latihan langsung memahami ayat tanpa selalu bergantung pada terjemahan',
+          'Kurikulum berjenjang dan ramah untuk pemula',
+          'Meningkatkan kekhusyukan dalam ibadah sehari-hari'
+        ],
+        wa: "https://wa.me/628568832165?text=Assalamu'alaikum%20Aqsara%20Learning,%20saya%20tertarik%20dengan%20program%20Tabbur%20Ayat."
+      }
+    };
+
+    function openProgram(key) {
+      const p = programs[key];
+      if (!p) return;
+      document.getElementById('modal-label').textContent = p.label;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-list').innerHTML = p.items.map(i => `<li>${i}</li>`).join('');
+      document.getElementById('modal-wa').href = p.wa;
+      document.getElementById('program-modal').classList.add('open');
+    }
+    function closeProgram() {
+      document.getElementById('program-modal').classList.remove('open');
+    }
+
+    // Jadwal Sholat Depok (ID 1225)
+    async function loadPrayerTimes() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      try {
+        const res = await fetch(`https://api.myquran.com/v2/sholat/jadwal/1225/${y}/${m}/${d}`);
+        const json = await res.json();
+        const j = json.data.jadwal;
+        document.getElementById('prayer-date').textContent = j.tanggal;
+        document.getElementById('p-subuh').textContent = j.subuh;
+        document.getElementById('p-dzuhur').textContent = j.dzuhur;
+        document.getElementById('p-ashar').textContent = j.ashar;
+        document.getElementById('p-maghrib').textContent = j.maghrib;
+        document.getElementById('p-isya').textContent = j.isya;
+
+        const times = [j.subuh, j.dzuhur, j.ashar, j.maghrib, j.isya];
+        const boxes = document.querySelectorAll('.prayer-box');
+        const curMin = now.getHours() * 60 + now.getMinutes();
+        let nextIdx = 0;
+        for (let i = 0; i < times.length; i++) {
+          const [hh, mm] = times[i].split(':').map(Number);
+          if (hh * 60 + mm > curMin) { nextIdx = i; break; }
+        }
+        boxes[nextIdx].classList.add('next');
+      } catch (e) {
+        document.getElementById('prayer-date').textContent = 'Gagal memuat jadwal sholat.';
+      }
+    }
+
+    // Al-Qur'an Digital (equran.id v2)
+    let allSurahs = [];
+    const audioPlayer = document.getElementById('audio-player');
+    let currentFullAudio = '';
+
+    async function loadSurahList() {
+      try {
+        const res = await fetch('https://equran.id/api/v2/surat');
+        const json = await res.json();
+        allSurahs = json.data;
+        renderSurahList(allSurahs);
+        if (allSurahs.length) loadSurah(1);
+      } catch (e) {
+        document.getElementById('surah-list').innerHTML = '<div style="padding:16px;color:#C0392B;">Gagal memuat daftar surat.</div>';
+      }
+    }
+
+    function renderSurahList(list) {
+      document.getElementById('surah-list').innerHTML = list.map(s => `
+        <button class="surah-item" onclick="loadSurah(${s.nomor})">
+          <div>
+            <strong>${s.nomor}. ${s.namaLatin}</strong>
+            <div style="font-size:0.78rem;color:var(--muted);">${s.arti} · ${s.jumlahAyat} ayat</div>
           </div>
-          <a
+          <span class="ar">${s.nama}</span>
+        </button>
+      `).join('');
+    }
+
+    document.getElementById('surah-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      renderSurahList(allSurahs.filter(s =>
+        s.namaLatin.toLowerCase().includes(q) ||
+        s.arti.toLowerCase().includes(q) ||
+        String(s.nomor) === q
+      ));
+    });
+
+    async function loadSurah(nomor) {
+      const ayatBox = document.getElementById('ayat-container');
+      ayatBox.innerHTML = '<div style="padding:20px;color:var(--muted);">Memuat ayat...</div>';
+      try {
+        const res = await fetch(`https://equran.id/api/v2/surat/${nomor}`);
+        const json = await res.json();
+        const s = json.data;
+        document.getElementById('current-surah-title').textContent = `${s.namaLatin} (${s.nama})`;
+        document.getElementById('current-surah-meta').textContent = `${s.arti} · ${s.tempatTurun} · ${s.jumlahAyat} ayat`;
+        currentFullAudio = s.audioFull['05'] || s.audioFull['01'];
+        const playBtn = document.getElementById('play-full-btn');
+        playBtn.style.display = 'inline-flex';
+        playBtn.textContent = 'Putar Murottal';
+        playBtn.onclick = () => {
+          if (audioPlayer.src === currentFullAudio && !audioPlayer.paused) {
+            audioPlayer.pause();
+            playBtn.textContent = 'Putar Murottal';
+          } else {
+            audioPlayer.src = currentFullAudio;
+            audioPlayer.play();
+            playBtn.textContent = 'Jeda Murottal';
+          }
+        };
+
+        ayatBox.innerHTML = s.ayat.map(a => `
+          <div class="ayat-card" id="ayat-${a.nomorAyat}">
+            <div class="ayat-top">
+              <span class="ayat-num">${a.nomorAyat}</span>
+              <button class="btn btn-outline" style="height:32px;padding:0 12px;font-size:0.78rem;" onclick="playAyah('${a.audio['05'] || a.audio['01']}', ${a.nomorAyat})">Putar Ayat</button>
+            </div>
+            <div class="ayat-text-ar" lang="ar" dir="rtl">${a.teksArab}</div>
+            <div class="ayat-latin">${a.teksLatin}</div>
+            <div class="ayat-id">${a.teksIndonesia}</div>
+          </div>
+        `).join('');
+      } catch (e) {
+        ayatBox.innerHTML = '<div style="padding:20px;color:#C0392B;">Gagal memuat surat. Periksa koneksi internet Anda.</div>';
+      }
+    }
+
+    function playAyah(url, num) {
+      document.querySelectorAll('.ayat-card').forEach(el => el.classList.remove('playing'));
+      const el = document.getElementById(`ayat-${num}`);
+      if (el) el.classList.add('playing');
+      audioPlayer.src = url;
+      audioPlayer.play();
+    }
+
+    loadPrayerTimes();
+    loadSurahList();
+  </script>
+</body>
+</html>
